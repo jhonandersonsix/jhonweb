@@ -266,6 +266,19 @@
   .mt-wrap.on .mt-dot{background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--s4) 35%,transparent),0 0 18px -2px var(--s4)}
   .mt-h{font-size:1rem;font-weight:750;color:#fff}
   .mt-p{font-size:.88rem;line-height:1.5;color:#a1a1aa}
+  /* Naming: cuadrícula de logos con brillo y resaltado en cadena */
+  .nm-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem}
+  .nm-cta{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.35rem;border-radius:14px;font-weight:700}
+  .nm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:2.75rem 0 0;padding:0;list-style:none}
+  @media (min-width:900px){.nm-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}}
+  .nm-it{--x:50%;--y:50%;position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:var(--card);overflow:hidden;isolation:isolate;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .6s cubic-bezier(.2,.8,.2,1) var(--d),transform .6s cubic-bezier(.2,.8,.2,1) var(--d),border-color .35s}
+  .nm-grid.on .nm-it{opacity:1;transform:none}
+  .nm-it::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(160px circle at var(--x) var(--y),color-mix(in srgb,var(--s4) 30%,transparent),transparent 70%);opacity:0;transition:opacity .35s}
+  .nm-it::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--spec-c);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;animation:ang 5s linear infinite;pointer-events:none}
+  .nm-logo{display:block;width:min(70%,170px);aspect-ratio:var(--ar);background:#d4d4d8;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .35s}
+  .nm-it:hover,.nm-it.hl{border-color:transparent}
+  .nm-it:hover::before,.nm-it.hl::before,.nm-it:hover::after,.nm-it.hl::after{opacity:1}
+  .nm-it:hover .nm-logo,.nm-it.hl .nm-logo{transform:scale(1.08);background:linear-gradient(90deg,var(--s1),var(--s2),var(--s4),var(--s5),var(--s7),var(--s1));background-size:200% 100%;animation:shift 3s linear infinite}
   /* Docencia: cursos con misiones */
   .chip-mis{display:inline-flex;align-items:center;gap:.55rem;color:#fff;transition:border-color .25s,background-color .25s,transform .25s}
   .chip-mis b{padding:.1rem .45rem;border-radius:999px;font-size:.72rem;font-weight:800;color:#0B0B0D;background:linear-gradient(90deg,var(--s1),var(--s4))}
@@ -510,9 +523,10 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important}
-    .mag,.tilt,.par,.acc-b,.nav-pill,.img-zoom img,.svc-card,.mbar,.totop,.toast,.acc-it,.acc-it img,.prow,.prow>*,.rise,.lb,.lb-img,.ck,.mt-step,.mt-line i{transition:none!important}
+    .mag,.tilt,.par,.acc-b,.nav-pill,.img-zoom img,.svc-card,.mbar,.totop,.toast,.acc-it,.acc-it img,.prow,.prow>*,.rise,.lb,.lb-img,.ck,.mt-step,.mt-line i,.nm-it{transition:none!important}
     .rise{opacity:1;transform:none}
     .mt-step{opacity:1}.mt-line i{transform:none}.mt-dot{background:#fff}
+    .nm-it{opacity:1;transform:none}
   }
 </style>
 <!-- Estilos de Tailwind ya compilados. Si se agregan clases nuevas de Tailwind, hay que regenerar este archivo (ver taller/LEEME-TALLER.txt) -->
@@ -1047,6 +1061,32 @@
     </div>
   </section>
 
+
+  <!-- ============ NAMING ============ -->
+  <section id="naming" class="relative overflow-hidden py-24 sm:py-32" aria-labelledby="nm-title">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="nm-head rise">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-zinc-400">Naming y creación de marca</p>
+          <h2 id="nm-title" class="mt-4 text-balance text-4xl font-extrabold tracking-[-.035em] sm:text-5xl">Todo lo que existe tiene <span class="t-spec">un nombre.</span></h2>
+          <p class="mt-4 max-w-xl text-zinc-400 sm:text-lg">Sin uno que te defina, tu negocio es solo una idea más.</p>
+        </div>
+        <a href="https://wa.me/51932024404" class="nm-cta btn-spec mag fx-inv" data-wa="Hola Jhon, quiero crear el nombre de mi marca. ¿Podemos conversar?" data-magnetic>Empecemos por el nombre <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="nm-grid" id="nm" aria-label="Nombres de marca creados">
+          <li class="nm-it" style="--d:0ms"><span class="nm-logo" role="img" aria-label="Infimed" style="--m:url(img/naming/infimed.png);--ar:203/46"></span></li>
+          <li class="nm-it" style="--d:70ms"><span class="nm-logo" role="img" aria-label="Taqhuba" style="--m:url(img/naming/taqhuba.png);--ar:238/36"></span></li>
+          <li class="nm-it" style="--d:140ms"><span class="nm-logo" role="img" aria-label="Modenta" style="--m:url(img/naming/modenta.png);--ar:230/56"></span></li>
+          <li class="nm-it" style="--d:210ms"><span class="nm-logo" role="img" aria-label="Motion" style="--m:url(img/naming/motion.png);--ar:215/57"></span></li>
+          <li class="nm-it" style="--d:280ms"><span class="nm-logo" role="img" aria-label="Eficadd" style="--m:url(img/naming/eficadd.png);--ar:187/42"></span></li>
+          <li class="nm-it" style="--d:350ms"><span class="nm-logo" role="img" aria-label="Hacksolut" style="--m:url(img/naming/hacksolut.png);--ar:255/46"></span></li>
+          <li class="nm-it" style="--d:420ms"><span class="nm-logo" role="img" aria-label="Qurago" style="--m:url(img/naming/qurago.png);--ar:217/43"></span></li>
+          <li class="nm-it" style="--d:490ms"><span class="nm-logo" role="img" aria-label="Carnital" style="--m:url(img/naming/carnital.png);--ar:198/47"></span></li>
+          <li class="nm-it" style="--d:560ms"><span class="nm-logo" role="img" aria-label="Mediatta" style="--m:url(img/naming/mediatta.png);--ar:241/42"></span></li>
+          <li class="nm-it" style="--d:630ms"><span class="nm-logo" role="img" aria-label="Redant" style="--m:url(img/naming/redant.png);--ar:191/31"></span></li>
+      </ul>
+    </div>
+  </section>
 
   <!-- ============ CONTACTO ============ -->
   <section id="contacto" class="relative overflow-hidden py-24 sm:py-32">
@@ -1838,6 +1878,7 @@
     { g:'Ir a', t:'Muziii · Pon la música en clase', run:function(){ goTo('#muzi'); } },
     { g:'Ir a', t:'Trayectoria y cifras', run:function(){ goTo('#trayectoria'); } },
     { g:'Ir a', t:'Docencia', run:function(){ goTo('#docencia'); } },
+    { g:'Ir a', t:'Naming y creación de marca', run:function(){ goTo('#naming'); } },
     { g:'Ir a', t:'Galería', run:function(){ goTo('#galeria'); } },
     { g:'Ir a', t:'Sobre mí', run:function(){ goTo('#sobre-mi'); } },
     { g:'Ir a', t:'Contacto', run:function(){ goTo('#contacto'); } },
@@ -1957,6 +1998,23 @@
     $('#ck-ok').addEventListener('click', function(){
       try{ localStorage.setItem('jp-aviso', '1'); }catch(e){}
       ck.classList.remove('show'); setTimeout(function(){ ck.hidden = true; }, RM ? 0 : 400);
+    });
+  }
+
+  /* ---------- Naming: aparecen en cascada, se resaltan en cadena y brillan bajo el cursor ---------- */
+  var nm = $('#nm');
+  if(nm){
+    var nmIt = $$('.nm-it', nm), nmI = -1, nmT = null, nmHover = false;
+    function nmStep(){ if(nmHover || document.hidden) return; nmIt.forEach(function(x){ x.classList.remove('hl'); }); nmI = (nmI + 1) % nmIt.length; nmIt[nmI].classList.add('hl'); }
+    if(RM || !('IntersectionObserver' in window)) nm.classList.add('on');
+    else new IntersectionObserver(function(es){
+      if(es[0].isIntersecting){ nm.classList.add('on'); if(!nmT){ nmT = setInterval(nmStep, 1500); } }
+      else if(nmT){ clearInterval(nmT); nmT = null; nmIt.forEach(function(x){ x.classList.remove('hl'); }); }
+    }, { threshold:.2 }).observe(nm);
+    nmIt.forEach(function(it){
+      it.addEventListener('pointermove', function(e){ var r = it.getBoundingClientRect(); it.style.setProperty('--x', (e.clientX - r.left) + 'px'); it.style.setProperty('--y', (e.clientY - r.top) + 'px'); });
+      it.addEventListener('pointerenter', function(){ nmHover = true; nmIt.forEach(function(x){ x.classList.remove('hl'); }); });
+      it.addEventListener('pointerleave', function(){ nmHover = false; });
     });
   }
 
