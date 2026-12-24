@@ -146,7 +146,8 @@
   .mbar.show{transform:none}
   .totop{opacity:0;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
   .totop.show{opacity:1;transform:none;pointer-events:auto}
-  .wa-wrap{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .wa-wrap{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+  .wa-btn{pointer-events:auto}
   .wa-btn{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25D366;color:#063;border:0;cursor:pointer;box-shadow:0 12px 34px -10px rgba(37,211,102,.75),0 0 0 6px rgba(37,211,102,.14);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
   .wa-btn:hover{transform:scale(1.06);box-shadow:0 16px 42px -10px rgba(37,211,102,.9),0 0 0 9px rgba(37,211,102,.18)}
   .wa-btn svg{width:30px;height:30px;fill:#fff}
@@ -194,8 +195,8 @@
   .fc-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:14px;pointer-events:none;display:block}
   .fc-wide .fc-photo img{aspect-ratio:4/3;object-position:var(--op,50% 50%)}
   .fc-chip{display:grid;gap:2px;padding:10px 13px;border-radius:14px;background:rgba(17,17,20,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 20px 40px -20px rgba(0,0,0,.9);white-space:nowrap;text-align:left}
-  .fc-chip strong{font-size:clamp(.72rem,1.25vw,.88rem);font-weight:650}
-  .fc-chip span{font-size:clamp(.6rem,1vw,.7rem);color:var(--mute)}
+  .fc-chip strong{font-size:clamp(.78rem,1.25vw,.88rem);font-weight:650}
+  .fc-chip span{font-size:clamp(.6875rem,1vw,.75rem);color:var(--mute)}
   .st-badge{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1/1;z-index:5;pointer-events:none}
   .st-badge svg{width:100%;height:100%;animation:spin2 20s linear infinite;overflow:visible}
   .st-badge text{font-size:8.4px;letter-spacing:.22em;fill:rgba(255,255,255,.8);text-transform:uppercase;font-weight:600}
@@ -213,7 +214,7 @@
   }
   /* Menú de computadora: con "Misiones" son 6 enlaces; entre 1024 y 1279 px se juntan un poco para que nada se parta en dos líneas */
   #navlinks a,#nav-brand{white-space:nowrap}
-  @media (max-width:1279px){#navlinks a{padding-inline:.6rem}}
+  @media (max-width:1279px){#navlinks a{padding-inline:.6rem}.hdr-srch .srch-t,.hdr-srch kbd{display:none}.hdr-srch{width:40px;height:40px;justify-content:center;padding:0}}
   /* Enlace de Docencia a Misiones */
   .doc-mis{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.25rem;border-radius:1rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);text-decoration:none;color:inherit;transition:border-color .25s,background-color .25s}
   .doc-mis:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.05)}
@@ -305,11 +306,13 @@
   @media (min-width:640px){main>section.py-24{padding-block:5.5rem}}
   /* Celular: el botón verde flotante se esconde mientras se ve el botón de WhatsApp del inicio */
   .wa-wrap{transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
-  @media (max-width:767px){.wa-wrap.wa-hide:not(.open){opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}}
+  @media (max-width:767px){.wa-wrap.wa-hide:not(.open){opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}.wa-wrap.mb-on:not(.open) .wa-btn{opacity:0;visibility:hidden;pointer-events:none}}
 
   /* --- Escena por capas --- */
-  .sc.is-pin{height:280vh}
+  .sc.is-pin{height:180vh}
   .sc-pin{position:relative;padding-block:72px}
+  main>section.sec-join-a{padding-bottom:1.5rem}
+  main>section.sec-join-b{padding-top:2.5rem;scroll-margin-top:4rem}
   .sc.is-pin .sc-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-block:108px 24px;overflow:hidden}
   .sc-stage{position:relative;width:100%;aspect-ratio:4/3.2;border-radius:26.5px;overflow:hidden;container-type:inline-size;background:#05060a;cursor:crosshair;user-select:none;-webkit-user-select:none}
   @media (min-width:640px){.sc-stage{aspect-ratio:16/9}}
@@ -508,16 +511,17 @@
     <div class="relative hidden items-center rounded-xl border border-white/5 bg-white/[.03] p-1 lg:flex" id="navlinks">
       <span class="nav-pill absolute left-0 top-1 h-[calc(100%-8px)] rounded-lg bg-white/10 opacity-0" id="nav-pill" aria-hidden="true"></span>
       <a href="#servicios" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white" data-nav>Servicios</a>
+      <a href="#sobre-mi" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white" data-nav>Sobre mí</a>
       <a href="#trayectoria" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white" data-nav>Trayectoria</a>
       <a href="#docencia" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white" data-nav>Docencia</a>
-      <a href="#sobre-mi" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white" data-nav>Sobre mí</a>
+      <a href="#galeria" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white" data-nav>Galería</a>
       <a href="#faq" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white" data-nav>FAQ</a>
       <a href="misiones.html" class="relative z-10 rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:text-white">Misiones</a>
     </div>
     <div class="flex items-center gap-2">
-      <button type="button" class="btn-matte hidden items-center gap-2 rounded-xl px-3 py-2 text-xs text-zinc-300 md:inline-flex" data-open-pal aria-label="Abrir buscador rápido">
+      <button type="button" class="hdr-srch btn-matte hidden items-center gap-2 rounded-xl px-3 py-2 text-xs text-zinc-300 md:inline-flex" data-open-pal aria-label="Abrir buscador rápido">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        Buscar <kbd class="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-sans text-[10px] text-zinc-400">Ctrl K</kbd>
+        <span class="srch-t">Buscar</span> <kbd class="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-sans text-[10px] text-zinc-400">Ctrl K</kbd>
       </button>
       <button type="button" class="btn-matte grid h-10 w-10 place-items-center rounded-xl" data-light aria-label="Cambiar la luz de la página"><span class="dot" style="width:14px;height:14px" aria-hidden="true"></span></button>
       <a href="#contacto" class="btn-spec mag hidden rounded-xl px-4 py-2 text-sm font-semibold sm:inline-flex" data-magnetic>Hablemos</a>
@@ -528,10 +532,10 @@
   </nav>
   <div id="mobile-menu" class="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-ink-900/95 p-2 backdrop-blur-xl lg:hidden" hidden>
     <a href="#servicios" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">Servicios</a>
+    <a href="#sobre-mi" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">Sobre mí</a>
     <a href="#trayectoria" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">Trayectoria</a>
     <a href="#docencia" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">Docencia</a>
     <a href="#galeria" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">Galería</a>
-    <a href="#sobre-mi" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">Sobre mí</a>
     <a href="#faq" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">FAQ</a>
     <a href="misiones.html" class="block rounded-xl px-4 py-3 text-zinc-300 hover:bg-white/5">Misiones</a>
     <button type="button" class="block w-full rounded-xl px-4 py-3 text-left text-zinc-300 hover:bg-white/5" data-open-pal>Buscar en la página</button>
@@ -560,7 +564,7 @@
       </p>
       <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a href="https://wa.me/51932024404" class="btn-spec mag fx-inv inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-semibold" data-wa="Hola Jhon, vi tu web y quiero conversar sobre un proyecto." data-magnetic><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.32 5.06 4.52 2.98 1.2 2.98.8 3.52.75.54-.05 1.75-.71 2-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.57-.35"/><path d="M12.04 21.5h-.01a9.4 9.4 0 0 1-4.78-1.31l-.34-.2-3.55.93.95-3.46-.22-.36a9.37 9.37 0 0 1-1.44-5.01c0-5.19 4.23-9.41 9.43-9.41a9.37 9.37 0 0 1 9.41 9.42c0 5.19-4.23 9.4-9.45 9.4m8.01-17.41A11.37 11.37 0 0 0 12.04.75C5.77.75.67 5.85.67 12.11c0 2 .52 3.96 1.52 5.69L.57 23.75l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg> Escríbeme por WhatsApp <span aria-hidden="true">→</span></a>
-        <a href="#servicios" class="btn-matte mag inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-zinc-200" data-magnetic>¿Qué necesitas?</a>
+        <a href="#servicios" class="btn-matte mag inline-flex items-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-zinc-200" data-magnetic>Ver servicios</a>
       </div>
       </div>
 
@@ -598,7 +602,7 @@
   </section>
 
   <!-- ============ MANIFIESTO ============ -->
-  <section class="relative overflow-hidden py-24 sm:py-32" aria-label="Mi punto de partida">
+  <section class="sec-join-a relative overflow-hidden py-24 sm:py-32" aria-label="Mi punto de partida">
     <span class="beam" style="opacity:.16" aria-hidden="true"></span>
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="rise mx-auto max-w-3xl text-center">
@@ -650,7 +654,7 @@
   </section>
 
   <!-- ============ SERVICIOS ============ -->
-  <section id="servicios" class="relative overflow-hidden py-24 sm:py-32">
+  <section id="servicios" class="sec-join-b relative overflow-hidden py-24 sm:py-32">
     <div class="pointer-events-none absolute right-0 top-20 h-[420px] w-[420px] rounded-full opacity-15 blur-[120px]" style="background:var(--s4)" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="rise max-w-2xl">
@@ -780,6 +784,45 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section id="sobre-mi" class="relative py-24 sm:py-32">
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="glowbox live rise">
+        <i class="glow" aria-hidden="true" style="inset:12%"></i>
+        <div class="rim grid overflow-hidden rounded-3xl md:grid-cols-[.9fr_1.1fr]">
+          <div class="relative p-3 sm:p-4">
+            <div class="tilt relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black" id="about-photo">
+              <!-- IMAGEN: foto de perfil -->
+              <img src="img/retrato-estudio.webp" alt="Retrato de Jhon Pariona con traje negro sobre fondo oscuro" width="900" height="1351" loading="lazy" class="aspect-[4/5] h-full w-full object-cover object-[50%_18%] md:aspect-auto md:min-h-[560px]">
+              <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.78)),radial-gradient(circle at var(--sx,70%) var(--sy,20%),rgba(255,255,255,.14),transparent 40%)"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+                <span class="rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-semibold backdrop-blur">Diseñador publicitario</span>
+                <span class="btn-spec rounded-full px-3 py-1.5 text-xs font-semibold">Consultor y docente</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+            <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-zinc-400">Quién está detrás</p>
+            <h2 class="mt-4 text-4xl font-extrabold tracking-[-.035em] sm:text-5xl">Hola, soy <span class="t-spec">Jhon.</span></h2>
+            <p class="mt-5 leading-relaxed text-zinc-300">Jhon Anderson Pariona Crisóstomo, líder creativo. Me formé como diseñador publicitario en IDC y llevo más de 10 años creando marcas y ejecutando estrategias. Desde 2017 soy consultor de marcas y productos digitales en Farobrand. Antes fui community manager en Ideatex, diseñador web UX/UI en Grupo La República y jefe de Marketing y Publicidad en Foizer.</p>
+            <p class="mt-4 leading-relaxed text-zinc-400">Me mueve crear marcas desde el nombre hasta la estrategia, y trabajo cruzando tres cosas: branding, experiencia de usuario e inteligencia artificial. Enseño lo mismo que hago, en universidad e institutos, y administro la comunidad Fijas del Diseño. También soy responsable de comunicaciones del albergue Huellitas de Amor y docente voluntario en +Chicas Tec con UNICEF Perú.</p>
+            <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Más sobre mí">
+              <button type="button" class="chip px-3.5 py-2 text-sm" role="tab" aria-selected="true" aria-controls="ab-panel" id="ab-t1" data-ab="formacion">Formación</button>
+              <button type="button" class="chip px-3.5 py-2 text-sm text-zinc-300" role="tab" aria-selected="false" aria-controls="ab-panel" id="ab-t2" data-ab="ruta" tabindex="-1">Mi ruta</button>
+              <button type="button" class="chip px-3.5 py-2 text-sm text-zinc-300" role="tab" aria-selected="false" aria-controls="ab-panel" id="ab-t3" data-ab="comunidad" tabindex="-1">Comunidad</button>
+            </div>
+            <div class="mt-4 min-h-[180px] rounded-2xl border border-white/10 bg-white/[.02] p-5" id="ab-panel" role="tabpanel" aria-labelledby="ab-t1"></div>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="https://wa.me/51932024404" class="btn-spec mag inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold" data-wa="Hola Jhon, vi tu web y quiero conversar contigo." data-magnetic>Escríbeme por WhatsApp</a>
+              <a href="https://www.linkedin.com/in/andersonpariona/" target="_blank" rel="noopener" class="btn-matte mag inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-zinc-200" data-magnetic>Ver LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href="#contacto" class="btn-matte mag inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-zinc-200" data-magnetic>Trabajemos juntos</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -964,44 +1007,6 @@
     </div>
   </section>
 
-  <!-- ============ SOBRE MÍ ============ -->
-  <section id="sobre-mi" class="relative py-24 sm:py-32">
-    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="glowbox live rise">
-        <i class="glow" aria-hidden="true" style="inset:12%"></i>
-        <div class="rim grid overflow-hidden rounded-3xl md:grid-cols-[.9fr_1.1fr]">
-          <div class="relative p-3 sm:p-4">
-            <div class="tilt relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black" id="about-photo">
-              <!-- IMAGEN: foto de perfil -->
-              <img src="img/retrato-estudio.webp" alt="Retrato de Jhon Pariona con traje negro sobre fondo oscuro" width="900" height="1351" loading="lazy" class="aspect-[4/5] h-full w-full object-cover object-[50%_18%] md:aspect-auto md:min-h-[560px]">
-              <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.78)),radial-gradient(circle at var(--sx,70%) var(--sy,20%),rgba(255,255,255,.14),transparent 40%)"></div>
-              <div class="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-                <span class="rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-semibold backdrop-blur">Diseñador publicitario</span>
-                <span class="btn-spec rounded-full px-3 py-1.5 text-xs font-semibold">Consultor y docente</span>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
-            <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-zinc-400">Quién está detrás</p>
-            <h2 class="mt-4 text-4xl font-extrabold tracking-[-.035em] sm:text-5xl">Hola, soy <span class="t-spec">Jhon.</span></h2>
-            <p class="mt-5 leading-relaxed text-zinc-300">Jhon Anderson Pariona Crisóstomo, líder creativo. Me formé como diseñador publicitario en IDC y llevo más de 10 años creando marcas y ejecutando estrategias. Desde 2017 soy consultor de marcas y productos digitales en Farobrand. Antes fui community manager en Ideatex, diseñador web UX/UI en Grupo La República y jefe de Marketing y Publicidad en Foizer.</p>
-            <p class="mt-4 leading-relaxed text-zinc-400">Me mueve crear marcas desde el nombre hasta la estrategia, y trabajo cruzando tres cosas: branding, experiencia de usuario e inteligencia artificial. Enseño lo mismo que hago, en universidad e institutos, y administro la comunidad Fijas del Diseño. También soy responsable de comunicaciones del albergue Huellitas de Amor y docente voluntario en +Chicas Tec con UNICEF Perú.</p>
-            <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Más sobre mí">
-              <button type="button" class="chip px-3.5 py-2 text-sm" role="tab" aria-selected="true" aria-controls="ab-panel" id="ab-t1" data-ab="formacion">Formación</button>
-              <button type="button" class="chip px-3.5 py-2 text-sm text-zinc-300" role="tab" aria-selected="false" aria-controls="ab-panel" id="ab-t2" data-ab="ruta" tabindex="-1">Mi ruta</button>
-              <button type="button" class="chip px-3.5 py-2 text-sm text-zinc-300" role="tab" aria-selected="false" aria-controls="ab-panel" id="ab-t3" data-ab="comunidad" tabindex="-1">Comunidad</button>
-            </div>
-            <div class="mt-4 min-h-[180px] rounded-2xl border border-white/10 bg-white/[.02] p-5" id="ab-panel" role="tabpanel" aria-labelledby="ab-t1"></div>
-            <div class="mt-7 flex flex-wrap gap-3">
-              <a href="https://wa.me/51932024404" class="btn-spec mag inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold" data-wa="Hola Jhon, vi tu web y quiero conversar contigo." data-magnetic>Escríbeme por WhatsApp</a>
-              <a href="https://www.linkedin.com/in/andersonpariona/" target="_blank" rel="noopener" class="btn-matte mag inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-zinc-200" data-magnetic>Ver LinkedIn <span aria-hidden="true">↗</span></a>
-              <a href="#contacto" class="btn-matte mag inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-zinc-200" data-magnetic>Trabajemos juntos</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ FAQ ============ -->
   <section id="faq" class="relative py-24 sm:py-32">
@@ -1147,7 +1152,7 @@
         <div><p class="font-bold">Jhon Pariona</p><p class="text-sm text-zinc-500">Consultor de marcas y productos digitales · Lima, Perú</p></div>
       </div>
       <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-400" aria-label="Pie de página">
-        <a href="#servicios" class="hover:text-white">Servicios</a><a href="#trayectoria" class="hover:text-white">Trayectoria</a><a href="#docencia" class="hover:text-white">Docencia</a><a href="#galeria" class="hover:text-white">Galería</a><a href="#faq" class="hover:text-white">FAQ</a><a href="misiones.html" class="hover:text-white">Misiones</a>
+        <a href="#servicios" class="hover:text-white">Servicios</a><a href="#sobre-mi" class="hover:text-white">Sobre mí</a><a href="#trayectoria" class="hover:text-white">Trayectoria</a><a href="#docencia" class="hover:text-white">Docencia</a><a href="#galeria" class="hover:text-white">Galería</a><a href="#faq" class="hover:text-white">FAQ</a><a href="misiones.html" class="hover:text-white">Misiones</a>
       </nav>
     </div>
     <div class="mt-10 flex flex-col justify-between gap-2 border-t border-white/5 pt-6 text-xs text-zinc-500 sm:flex-row">
@@ -1528,8 +1533,15 @@
     waWrap.classList.toggle('open', o);
     waBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
     waBtn.setAttribute('aria-label', o ? 'Cerrar las opciones de WhatsApp' : 'Escribirme por WhatsApp');
+    var mw = $('#mbar a[data-wa]'); if(mw) mw.setAttribute('aria-expanded', o ? 'true' : 'false');
   }
   waBtn.addEventListener('click', function(e){ e.stopPropagation(); waSet(!waIsOpen); });
+  // En celular, el WhatsApp de la barra inferior abre las opciones en lugar de una segunda burbuja
+  var mbWa = $('#mbar a[data-wa]');
+  if(mbWa){
+    mbWa.setAttribute('aria-controls', 'wa-panel'); mbWa.setAttribute('aria-expanded', 'false');
+    mbWa.addEventListener('click', function(e){ if(matchMedia('(max-width:767px)').matches){ e.preventDefault(); e.stopPropagation(); waSet(!waIsOpen); } });
+  }
   document.addEventListener('click', function(e){ if(waIsOpen && !waWrap.contains(e.target)) waSet(false); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && waIsOpen){ waSet(false); try{ waBtn.focus(); }catch(err){} } });
   $$('[data-wa]').forEach(function(el){
@@ -1923,6 +1935,7 @@
     totop.classList.toggle('show', y > 700);
     var hb = hero.getBoundingClientRect().bottom, ar = armar.getBoundingClientRect();
     mbar.classList.toggle('show', hb < 0 && !(ar.top < innerHeight && ar.bottom > 0) && ck.hidden);
+    waWrap.classList.toggle('mb-on', mbar.classList.contains('show'));
   }
 
   /* ---------- Hora local ---------- */

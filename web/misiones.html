@@ -222,6 +222,11 @@
   .toast.show{transform:translate(-50%,0);opacity:1}
   .confetti{position:fixed;inset:0;z-index:70;width:100%;height:100%;pointer-events:none}
   .foot-nav a{display:inline-block;padding-block:.3rem}
+  .more-wrap{display:flex;justify-content:center;margin-top:1.6rem}
+  .more{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:999px;font:inherit;font-weight:700;color:#fff;cursor:pointer}
+  .more[hidden]{display:none}
+  .pass-tog{display:none;align-items:center;gap:.4rem;margin-top:1rem;padding:.65rem 1rem;border-radius:999px;font:inherit;font-size:.875rem;font-weight:700;color:#fff;cursor:pointer}
+  @media (max-width:639px){.pass-tog{display:inline-flex}.pass:not(.open) .badges,.pass:not(.open) .pass-reset{display:none}.pass-reset{display:block}}
   @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mi a:hover,.mi a:hover .shot img{transform:none}.hover-play{transform:none}}
 </style>
 <script>
@@ -278,6 +283,7 @@
     </div>
     <div class="pass-bar" id="pass-bar" role="progressbar" aria-label="Misiones jugadas" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0"><i id="pass-fill"></i></div>
     <ul class="badges" id="badges"></ul>
+    <button type="button" class="pass-tog btn-matte" id="pass-tog" aria-expanded="false" aria-controls="badges"><span id="pass-tog-t">Ver mis insignias</span> <span aria-hidden="true">▾</span></button>
     <button type="button" class="pass-reset" id="pass-reset">Reiniciar pasaporte</button>
   </section>
 
@@ -530,6 +536,7 @@
       </a>
     </li>
   </ul>
+  <div class="more-wrap"><button type="button" class="btn-matte more" id="more" hidden></button></div>
 
   <section class="wa-cta">
     <div>
@@ -683,6 +690,8 @@
       if(celebrate && on && !bState[b.k]) won.push(b);
       bState[b.k] = on;
     });
+    var on = BADGES.filter(function(b){ return bState[b.k]; }).length;
+    if(!$('#pasaporte').classList.contains('open')) $('#pass-tog-t').textContent = 'Ver mis insignias (' + on + '/' + BADGES.length + ')';
     if(won.length){
       var b = won[won.length - 1];
       b.li.classList.remove('pop'); void b.li.offsetWidth; b.li.classList.add('pop');
@@ -746,7 +755,7 @@
 
   /* ---------- Ruleta ---------- */
   var dRul = $('#dlg-rul'), reel = $('#reel'), res = $('#rul-res'), go = $('#rul-go'), win = null, spinning = false;
-  function visible(){ return M.filter(function(d){ return !d.el.hidden; }); }
+  function visible(){ return M.filter(function(d){ return d.match; }); }
   function spin(){
     if(spinning) return;
     var pool = visible(); if(!pool.length) pool = M.slice();
@@ -849,32 +858,47 @@
   $('#quiz-open').addEventListener('click', function(){ ans = {}; openDlg(dQ); ask(0); });
 
   /* ---------- Filtros, buscador y curso ---------- */
-  var fInst = 'todas', fCurso = '', fQ = '', onlyNew = false, onlyTodo = false;
+  var fInst = 'todas', fCurso = '', fQ = '', onlyNew = false, onlyTodo = false, PAGE = 9, lim = PAGE;
   var sel = $('#curso'), cnt = {};
   M.forEach(function(d){ cnt[d.curso] = (cnt[d.curso] || 0) + 1; });
   Object.keys(cnt).sort(function(a, b){ return a.localeCompare(b, 'es'); }).forEach(function(c){
     var o = document.createElement('option'); o.value = c; o.textContent = c + ' (' + cnt[c] + ')'; sel.appendChild(o);
   });
-  function apply(){
-    var q = norm(fQ).trim(), n = 0;
+  function apply(reset){
+    if(reset) lim = PAGE;
+    var q = norm(fQ).trim(), n = 0, shown = 0;
     M.forEach(function(d){
-      var ok = (fInst === 'todas' || d.i === fInst) && (!fCurso || d.curso === fCurso) && (!q || d.txt.indexOf(q) > -1) && (!onlyNew || d.nuevo) && (!onlyTodo || !played[d.id]);
-      d.el.hidden = !ok; if(ok) n++;
+      d.match = (fInst === 'todas' || d.i === fInst) && (!fCurso || d.curso === fCurso) && (!q || d.txt.indexOf(q) > -1) && (!onlyNew || d.nuevo) && (!onlyTodo || !played[d.id]);
+      if(d.match) n++;
+      var show = d.match && n <= lim;
+      d.el.hidden = !show; if(show) shown++;
     });
-    $('#count').textContent = n === M.length ? 'Mostrando las ' + n + ' misiones' : 'Mostrando ' + n + ' de ' + M.length + ' misiones';
+    $('#count').textContent = shown === n ? (n === M.length ? 'Mostrando las ' + n + ' misiones' : 'Mostrando ' + n + ' de ' + M.length + ' misiones') : 'Mostrando ' + shown + ' de ' + n + ' misiones';
     $('#empty').hidden = n > 0;
+    var mb = $('#more'), rest = n - shown;
+    mb.hidden = rest <= 0;
+    if(rest > 0) mb.textContent = 'Ver ' + Math.min(PAGE, rest) + ' misiones más (quedan ' + rest + ') ↓';
   }
+  $('#more').addEventListener('click', function(){
+    var first = null;
+    M.forEach(function(d){ if(d.match && d.el.hidden && !first) first = d; });
+    lim += PAGE; apply();
+    if(first){ var a = first.el.querySelector('a'); try{ a.focus({ preventScroll:true }); }catch(e){} }
+  });
+  // Pasaporte plegable en celular
+  var pt = $('#pass-tog');
+  pt.addEventListener('click', function(){ var o = !$('#pasaporte').classList.contains('open'); $('#pasaporte').classList.toggle('open', o); pt.setAttribute('aria-expanded', o ? 'true' : 'false'); $('#pass-tog-t').textContent = o ? 'Ocultar insignias' : 'Ver mis insignias'; });
   btns.forEach(function(b){
     b.addEventListener('click', function(){
       fInst = b.getAttribute('data-f');
       btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      apply();
+      apply(true);
     });
   });
-  sel.addEventListener('change', function(){ fCurso = sel.value; apply(); });
-  $('#q').addEventListener('input', function(e){ fQ = e.target.value; apply(); });
+  sel.addEventListener('change', function(){ fCurso = sel.value; apply(true); });
+  $('#q').addEventListener('input', function(e){ fQ = e.target.value; apply(true); });
   [['#only-new', function(v){ onlyNew = v; }], ['#only-todo', function(v){ onlyTodo = v; }]].forEach(function(x){
-    var b = $(x[0]); b.addEventListener('click', function(){ var v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v ? 'true' : 'false'); x[1](v); apply(); });
+    var b = $(x[0]); b.addEventListener('click', function(){ var v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v ? 'true' : 'false'); x[1](v); apply(true); });
   });
   if(!M.some(function(d){ return d.nuevo; })) $('#only-new').hidden = true;
   // Enlaces desde la web principal: misiones.html?i=idat&curso=…
