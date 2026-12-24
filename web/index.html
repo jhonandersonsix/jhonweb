@@ -245,27 +245,27 @@
   .cx-t small{overflow:hidden;font-size:.82rem;color:#a1a1aa;text-overflow:ellipsis;white-space:nowrap}
   .cx-go{margin-left:auto;flex-shrink:0;color:#71717a;transition:transform .35s,color .35s}
   .cx-a:hover .cx-go,.cx-a:focus-visible .cx-go{color:#fff;transform:translate(3px,-3px)}
-  /* Cómo trabajo: 4 pasos con línea de progreso */
-  a.mt-cta{width:auto;padding-inline:26px}
-  .mt-wrap{position:relative;margin-top:3rem}
-  .mt-list{position:relative;display:grid;gap:1rem;margin:0;padding:0;list-style:none}
-  @media (min-width:900px){.mt-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}}
-  .mt-line{position:absolute;left:27px;top:28px;bottom:28px;width:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
-  @media (min-width:900px){.mt-line{left:28px;right:28px;top:27px;bottom:auto;width:auto;height:2px}}
-  .mt-line i{position:absolute;inset:0;background:linear-gradient(180deg,var(--s1),var(--s3),var(--s5),var(--s7));transform:scaleY(0);transform-origin:top;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-  @media (min-width:900px){.mt-line i{background:linear-gradient(90deg,var(--s1),var(--s3),var(--s5),var(--s7));transform:scaleX(0);transform-origin:left}}
+  /* Cómo trabajo: franja delgada con línea de tiempo */
+  main>section.mt-band{padding-block:3.25rem;border-block:1px solid rgba(255,255,255,.05);background:linear-gradient(90deg,transparent,rgba(255,255,255,.018),transparent)}
+  .mt-title{margin-top:.6rem;font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:800;line-height:1.15;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+  .mt-go{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;font-size:.92rem;font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--s4) 70%,transparent);text-underline-offset:5px}
+  .mt-go span{transition:transform .25s}
+  .mt-go:hover span{transform:translateX(4px)}
+  .mt-wrap{position:relative}
+  .mt-list{position:relative;display:grid;gap:1.1rem;margin:0;padding:0;list-style:none}
+  @media (min-width:700px){.mt-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
+  .mt-line{position:absolute;left:11px;top:12px;bottom:12px;width:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+  @media (min-width:700px){.mt-line{left:12px;right:12px;top:11px;bottom:auto;width:auto;height:2px}}
+  .mt-line i{position:absolute;inset:0;background:linear-gradient(180deg,var(--s1),var(--s3),var(--s5),var(--s7));transform:scaleY(0);transform-origin:top;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+  @media (min-width:700px){.mt-line i{background:linear-gradient(90deg,var(--s1),var(--s3),var(--s5),var(--s7));transform:scaleX(0);transform-origin:left}}
   .mt-wrap.on .mt-line i{transform:none}
-  .mt-step{position:relative;padding:0 0 .5rem 4.6rem;opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d),transform .7s cubic-bezier(.2,.8,.2,1) var(--d)}
-  @media (min-width:900px){.mt-step{padding:5rem 1.2rem 1.4rem;border-radius:20px;border:1px solid var(--line);background:var(--card)}}
-  .mt-wrap.on .mt-step{opacity:1;transform:none}
-  .mt-dot{position:absolute;left:0;top:0;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;color:#fff;background:linear-gradient(#131318,#131318) padding-box,var(--spec-c) border-box;border:1.5px solid transparent;animation:ang 8s linear infinite;box-shadow:0 0 30px -10px color-mix(in srgb,var(--s4) 70%,transparent);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-  @media (min-width:900px){.mt-dot{left:1.2rem;top:-1px}}
-  .mt-step:hover .mt-dot{transform:rotate(-8deg) scale(1.08)}
-  .mt-n{position:absolute;right:0;top:.2rem;font-size:2.4rem;font-weight:800;line-height:1;letter-spacing:-.05em;color:rgba(255,255,255,.06)}
-  @media (min-width:900px){.mt-n{right:1.1rem;top:1rem}}
-  .mt-h{margin:0;font-size:1.2rem;font-weight:800;letter-spacing:-.02em;color:#fff}
-  .mt-p{margin:.45rem 0 0;font-size:.95rem;line-height:1.6;color:#a1a1aa}
-  @media (min-width:900px){.mt-step:hover{border-color:rgba(255,255,255,.22)}}
+  .mt-step{position:relative;display:grid;align-content:start;gap:.15rem;padding-left:2.4rem;opacity:.35;transition:opacity .6s ease var(--d)}
+  @media (min-width:700px){.mt-step{padding:2.4rem 0 0}}
+  .mt-wrap.on .mt-step{opacity:1}
+  .mt-dot{position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:.7rem;font-weight:800;color:#0B0B0D;background:#3f3f46;transition:background-color .5s ease var(--d),box-shadow .5s ease var(--d)}
+  .mt-wrap.on .mt-dot{background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--s4) 35%,transparent),0 0 18px -2px var(--s4)}
+  .mt-h{font-size:1rem;font-weight:750;color:#fff}
+  .mt-p{font-size:.88rem;line-height:1.5;color:#a1a1aa}
   /* Docencia: cursos con misiones */
   .chip-mis{display:inline-flex;align-items:center;gap:.55rem;color:#fff;transition:border-color .25s,background-color .25s,transform .25s}
   .chip-mis b{padding:.1rem .45rem;border-radius:999px;font-size:.72rem;font-weight:800;color:#0B0B0D;background:linear-gradient(90deg,var(--s1),var(--s4))}
@@ -512,7 +512,7 @@
     *,*::before,*::after{animation:none!important}
     .mag,.tilt,.par,.acc-b,.nav-pill,.img-zoom img,.svc-card,.mbar,.totop,.toast,.acc-it,.acc-it img,.prow,.prow>*,.rise,.lb,.lb-img,.ck,.mt-step,.mt-line i{transition:none!important}
     .rise{opacity:1;transform:none}
-    .mt-step{opacity:1;transform:none}.mt-line i{transform:none}
+    .mt-step{opacity:1}.mt-line i{transform:none}.mt-dot{background:#fff}
   }
 </style>
 <!-- Estilos de Tailwind ya compilados. Si se agregan clases nuevas de Tailwind, hay que regenerar este archivo (ver taller/LEEME-TALLER.txt) -->
@@ -812,44 +812,21 @@
   </section>
 
   <!-- ============ CÓMO TRABAJO ============ -->
-  <section id="metodo" class="relative py-24 sm:py-32" aria-labelledby="mt-title">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="rise max-w-2xl">
+  <section id="metodo" class="mt-band relative" aria-labelledby="mt-title">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:px-8">
+      <div>
         <p class="text-[11px] font-semibold uppercase tracking-[.2em] text-zinc-400">Cómo trabajo</p>
-        <h2 id="mt-title" class="mt-4 text-balance text-4xl font-extrabold tracking-[-.035em] sm:text-5xl">Del nombre a la pantalla, <span class="t-spec">paso a paso.</span></h2>
-        <p class="mt-4 text-zinc-400 sm:text-lg">Así avanza un proyecto conmigo.</p>
+        <h2 id="mt-title" class="mt-title">Así avanza un proyecto <span class="t-spec">conmigo.</span></h2>
+        <a href="https://wa.me/51932024404" class="mt-go" data-wa="Hola Jhon, vi cómo trabajas y quiero empezar un proyecto contigo.">Empecemos <span aria-hidden="true">→</span></a>
       </div>
       <div class="mt-wrap" id="mt">
-        <span class="mt-line" aria-hidden="true"><i id="mt-fill"></i></span>
+        <span class="mt-line" aria-hidden="true"><i></i></span>
         <ol class="mt-list">
-          <li class="mt-step" style="--d:0ms">
-            <span class="mt-dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>
-            <span class="mt-n" aria-hidden="true">01</span>
-            <h3 class="mt-h"><span class="sr">Paso 1: </span>Conversamos</h3>
-            <p class="mt-p">Me escribes por WhatsApp o LinkedIn y me cuentas qué quieres lograr. Te respondo yo mismo.</p>
-          </li>
-          <li class="mt-step" style="--d:140ms">
-            <span class="mt-dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.5L20 10l-4.4 3.8L17 20l-5-3-5 3 1.4-6.2L4 10l5.6-1.5z"/></svg></span>
-            <span class="mt-n" aria-hidden="true">02</span>
-            <h3 class="mt-h"><span class="sr">Paso 2: </span>Definimos la identidad</h3>
-            <p class="mt-p">Empiezo por el nombre y el propósito: la base sobre la que se construye todo lo demás.</p>
-          </li>
-          <li class="mt-step" style="--d:280ms">
-            <span class="mt-dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-            <span class="mt-n" aria-hidden="true">03</span>
-            <h3 class="mt-h"><span class="sr">Paso 3: </span>Diseñamos la experiencia</h3>
-            <p class="mt-p">Webs y productos digitales pensados para quien los usa, del prototipo a la pantalla.</p>
-          </li>
-          <li class="mt-step" style="--d:420ms">
-            <span class="mt-dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span>
-            <span class="mt-n" aria-hidden="true">04</span>
-            <h3 class="mt-h"><span class="sr">Paso 4: </span>Lo llevamos a tu público</h3>
-            <p class="mt-p">Estrategias y campañas que conectan la marca con su público, con inteligencia artificial aplicada al proceso.</p>
-          </li>
+          <li class="mt-step" style="--d:200ms"><span class="mt-dot" aria-hidden="true">1</span><b class="mt-h"><span class="sr">Paso 1: </span>Conversamos</b><span class="mt-p">Me cuentas qué quieres lograr.</span></li>
+          <li class="mt-step" style="--d:380ms"><span class="mt-dot" aria-hidden="true">2</span><b class="mt-h"><span class="sr">Paso 2: </span>Definimos la identidad</b><span class="mt-p">Nombre y propósito, primero.</span></li>
+          <li class="mt-step" style="--d:560ms"><span class="mt-dot" aria-hidden="true">3</span><b class="mt-h"><span class="sr">Paso 3: </span>Diseñamos</b><span class="mt-p">La experiencia, del prototipo a la pantalla.</span></li>
+          <li class="mt-step" style="--d:740ms"><span class="mt-dot" aria-hidden="true">4</span><b class="mt-h"><span class="sr">Paso 4: </span>Lanzamos</b><span class="mt-p">Campañas que llegan a tu público.</span></li>
         </ol>
-      </div>
-      <div class="rise mt-10 flex flex-wrap items-center gap-4">
-        <a href="https://wa.me/51932024404" class="mt-cta cta-wa cta-big fx-inv" data-wa="Hola Jhon, vi cómo trabajas y quiero empezar un proyecto contigo."><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.08 3.32 5.06 4.52 2.98 1.2 2.98.8 3.52.75.54-.05 1.75-.71 2-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.57-.35"/><path d="M12.04 21.5h-.01a9.4 9.4 0 0 1-4.78-1.31l-.34-.2-3.55.93.95-3.46-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.42 9.43-9.42 2.52 0 4.88.98 6.66 2.76a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.42 9.42zm8.02-17.44A11.3 11.3 0 0 0 12.04.75C5.78.75.69 5.84.69 12.1c0 2 .52 3.95 1.52 5.67L.59 23.25l5.6-1.47a11.3 11.3 0 0 0 5.85 1.49h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02z"/></svg> Empecemos por el paso 1 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
