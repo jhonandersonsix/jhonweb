@@ -282,6 +282,7 @@
   @media (min-width:768px){.nmq-logo{--s:1}}
   .nmq-track li:hover .nmq-logo{opacity:1;transform:scale(1.08);background:linear-gradient(90deg,var(--s1),var(--s2),var(--s4),var(--s5),var(--s7),var(--s1));background-size:200% 100%;animation:shift 3s linear infinite}
   @keyframes nmq{to{transform:translateX(-50%)}}
+  .stat-n{font-variant-numeric:tabular-nums}
   /* Naming */
   .nm-sub{margin:.9rem auto 0;font-size:.8rem;letter-spacing:.01em;color:#a1a1aa;text-wrap:balance}
   @media (min-width:640px){.nm-sub{font-size:.92rem}}
@@ -958,22 +959,22 @@
       <div class="spots mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div class="spot rise rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-7">
           <span class="block h-[3px] w-10 rounded" style="background:linear-gradient(90deg,var(--s1),var(--s2))" aria-hidden="true"></span>
-          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec"><span data-count="10">10</span>+</span></p>
+          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec stat-n">+<span data-count="10">10</span></span></p>
           <p class="mt-3 text-sm text-zinc-400">años creando marcas y ejecutando estrategias</p>
         </div>
         <div class="spot rise rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-7">
           <span class="block h-[3px] w-10 rounded" style="background:linear-gradient(90deg,var(--s3),var(--s4))" aria-hidden="true"></span>
-          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec" data-count="5">5</span></p>
+          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec stat-n">+<span data-count="5">5</span></span></p>
           <p class="mt-3 text-sm text-zinc-400">instituciones donde enseño</p>
         </div>
         <div class="spot rise rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-7">
           <span class="block h-[3px] w-10 rounded" style="background:linear-gradient(90deg,var(--s4),var(--s5))" aria-hidden="true"></span>
-          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec" data-count="12">12</span></p>
+          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec stat-n">+<span data-count="12">12</span></span></p>
           <p class="mt-3 text-sm text-zinc-400">cursos que dicto en aula</p>
         </div>
         <div class="spot rise rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-7">
           <span class="block h-[3px] w-10 rounded" style="background:linear-gradient(90deg,var(--s6),var(--s7))" aria-hidden="true"></span>
-          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec" data-count="3">3</span></p>
+          <p class="mt-5 text-5xl font-extrabold tracking-[-.04em] sm:text-6xl"><span class="t-spec stat-n">+<span data-count="3">3</span></span></p>
           <p class="mt-3 text-sm text-zinc-400">alianzas de formación ejecutiva con inLearning</p>
         </div>
       </div>
@@ -1668,15 +1669,21 @@
   compose();
 
   /* ---------- Contadores ---------- */
+  // Las cifras arrancan en 0 y suben hasta su valor cuando entran en pantalla (cada una con un pequeño desfase)
   if('IntersectionObserver' in window && !RM){
+    var cEls = $$('[data-count]');
+    cEls.forEach(function(el){ el.textContent = '0'; });
     var cio = new IntersectionObserver(function(es){
       es.forEach(function(en){
         if(!en.isIntersecting) return; cio.unobserve(en.target);
-        var el = en.target, n = parseInt(el.getAttribute('data-count'),10), t0 = performance.now();
-        (function step(t){ var p = Math.min(1,(t-t0)/1400); el.textContent = Math.round(n*ease(p)); if(p<1) requestAnimationFrame(step); })(t0);
+        var el = en.target, n = parseInt(el.getAttribute('data-count'),10), delay = cEls.indexOf(el) * 160;
+        setTimeout(function(){
+          var t0 = performance.now(), last = -1;
+          (function step(t){ var p = Math.min(1,(t-t0)/2000), v = Math.round(n*ease(p)); if(v !== last){ el.textContent = v; last = v; } if(p<1) requestAnimationFrame(step); })(t0);
+        }, delay);
       });
-    }, { threshold: .6 });
-    $$('[data-count]').forEach(function(el){ if(el.getBoundingClientRect().top > innerHeight) cio.observe(el); });
+    }, { threshold: .5 });
+    cEls.forEach(function(el){ cio.observe(el); });
   }
 
   /* ---------- Trayectoria: vista previa que sigue al cursor ---------- */
