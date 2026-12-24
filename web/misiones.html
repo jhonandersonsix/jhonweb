@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Misiones de clase | Jhon Pariona</title>
-<meta name="description" content="46 juegos y escape rooms que uso en clase en IDAT, USIL, el Instituto de Emprendedores, SISE y SENATI para practicar diseño, publicidad, marketing, redacción y experiencia de usuario.">
+<meta name="description" content="46 juegos y escape rooms que uso en clase en IDAT, USIL (Instituto de Emprendedores), SISE y SENATI para practicar diseño, publicidad, marketing, redacción y experiencia de usuario.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jhonandersonsix.github.io/jhonweb/misiones.html">
 <meta property="og:type" content="website">
@@ -257,7 +257,7 @@
         <button type="button" class="btn-matte see" id="quiz-open"><span aria-hidden="true">🎯</span> ¿Qué misión es para ti?</button>
         <a href="#misiones" class="btn-matte see">Ver todas las misiones <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="stats"><span><b>46</b> misiones</span><span><b>6</b> instituciones</span><span><b>13</b> cursos</span></div>
+      <div class="stats"><span><b>46</b> misiones</span><span><b>5</b> instituciones</span><span><b>13</b> cursos</span></div>
     </div>
     <div class="deck-wrap">
     <a class="deck" id="deck" href="https://claude.ai/artifact/3DoFCtZUzg1jbemDwfQisS" target="_blank" rel="noopener" aria-label="Jugar la misión destacada">
@@ -290,8 +290,7 @@
   <div class="filters" role="group" aria-label="Filtrar misiones por institución">
     <button type="button" aria-pressed="true" data-f="todas">Todas <small>46</small></button>
     <button type="button" aria-pressed="false" data-f="idat">IDAT <small>13</small></button>
-    <button type="button" aria-pressed="false" data-f="ie">Instituto de Emprendedores <small>21</small></button>
-    <button type="button" aria-pressed="false" data-f="usil">USIL <small>1</small></button>
+    <button type="button" aria-pressed="false" data-f="ie">USIL · Instituto de Emprendedores <small>22</small></button>
     <button type="button" aria-pressed="false" data-f="sise">SISE <small>8</small></button>
     <button type="button" aria-pressed="false" data-f="senati">SENATI <small>2</small></button>
     <button type="button" aria-pressed="false" data-f="ca">Corriente Alterna <small>1</small></button>
@@ -308,7 +307,7 @@
   <!--
     CÓMO AGREGAR UNA MISIÓN
     Copia un bloque <li class="mi"> completo y cambia:
-      data-i   → la institución para el filtro: idat, ie, usil, sise, senati o ca (si agregas otra, agrega también su botón arriba)
+      data-i   → la institución para el filtro: idat, ie (USIL e Instituto de Emprendedores), sise, senati o ca (si agregas otra, agrega también su botón arriba)
       style    → los dos colores de la etiqueta del curso (--c1 y --c2)
       href     → el enlace del artefacto
       img src  → la captura del juego, en img/misiones/ (800 × 500 px, .webp)
@@ -528,7 +527,7 @@
       </a>
     </li>
     <!-- ===== USIL ===== -->
-    <li class="mi" data-i="usil" style="--c1:var(--s2);--c2:var(--s3)">
+    <li class="mi" data-i="ie" style="--c1:var(--s2);--c2:var(--s3)">
       <a href="https://claude.ai/artifact/TEsUZmXSU5r4M9TZWbkoPL" target="_blank" rel="noopener">
         <div class="shot"><img src="img/misiones/helados-chaska.webp" width="800" height="500" loading="lazy" alt="Pantalla de inicio de Misión Helados Chaska"><span class="inst"><img src="img/logos/usil.png" width="181" height="72" alt="">USIL</span><span class="hover-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="fmt">Misión de agencia · 6 pasos</span></div>
         <div class="body"><span class="curso">Diseño gráfico y medios digitales</span><h2>Misión Helados Chaska</h2><p>Brief creativo, plan de medios con S/ 3,000 y cronograma de campaña.</p><span class="play btn-spec"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Jugar misión <i aria-hidden="true">↗</i></span></div>
@@ -731,7 +730,7 @@
     { k:'b5', e:'🔥', n:'En racha', d:'5 misiones', c:function(){ return { n:Math.min(count(), 5), t:5 }; } },
     { k:'b15', e:'💎', n:'Coleccionista', d:'15 misiones', c:function(){ return { n:Math.min(count(), 15), t:15 }; } },
     { k:'idat', e:'🎨', n:'Explorador IDAT', d:'Todo IDAT', c:function(){ return allOf(function(d){ return d.i === 'idat'; }); } },
-    { k:'ie', e:'💡', n:'Emprendedor total', d:'Todo Inst. Emprendedores', c:function(){ return allOf(function(d){ return d.i === 'ie'; }); } },
+    { k:'ie', e:'💡', n:'Emprendedor total', d:'Todo USIL', c:function(){ return allOf(function(d){ return d.i === 'ie'; }); } },
     { k:'sise', e:'📚', n:'Lector SISE', d:'Todo SISE', c:function(){ return allOf(function(d){ return d.i === 'sise'; }); } },
     { k:'etica', e:'⚖️', n:'Guardián de la ética', d:'Todo Ética Publicitaria', c:function(){ return allOf(function(d){ return d.tema === 'etica'; }); } },
     { k:'all', e:'👑', n:'Leyenda', d:'Todas las misiones', c:function(){ return { n:count(), t:M.length }; } }
@@ -889,7 +888,7 @@
   /* ---------- Test: ¿Qué misión es para ti? ---------- */
   var dQ = $('#dlg-quiz'), qBody = $('#quiz-body'), steps = [].slice.call(document.querySelectorAll('.quiz-steps i')), ans = {};
   var QS = [
-    { k:'i', t:'¿Dónde estudias?', o:[['idat','🎨','IDAT'],['ie','💡','Instituto de Emprendedores'],['usil','🦁','USIL'],['sise','📚','SISE'],['ca','⚡','Corriente Alterna'],['','👀','Solo estoy curioseando']] },
+    { k:'i', t:'¿Dónde estudias?', o:[['idat','🎨','IDAT'],['ie','🦁','USIL · Instituto de Emprendedores'],['senati','🛠️','SENATI'],['sise','📚','SISE'],['ca','⚡','Corriente Alterna'],['','👀','Solo estoy curioseando']] },
     { k:'tema', t:'¿Qué te gusta más?', o:[['diseno','✏️','Diseño y composición'],['ux','📱','Webs y apps (UX)'],['marketing','📈','Marketing y redes'],['etica','⚖️','Publicidad y ética'],['lectura','📖','Lectura y redacción'],['ia','🤖','Inteligencia artificial']] },
     { k:'forma', t:'¿Cómo prefieres jugar?', o:[['escape','🔐','Escape room y acertijos'],['quiz','⚡','Preguntas rápidas'],['sim','🎭','Simulador o juego de rol'],['niveles','🧗','Misión por niveles']] }
   ];
@@ -972,6 +971,7 @@
   // Enlaces desde la web principal: misiones.html?i=idat&curso=…
   try{
     var u = new URLSearchParams(location.search), ui = u.get('i'), uc = u.get('curso');
+    if(ui === 'usil') ui = 'ie'; // USIL y el Instituto de Emprendedores van juntos
     if(ui){ btns.forEach(function(b){ if(b.getAttribute('data-f') === ui){ fInst = ui; btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); } }); }
     if(uc && cnt[uc]){ fCurso = uc; sel.value = uc; }
     if(ui || uc) setTimeout(function(){ document.getElementById('misiones').scrollIntoView({ behavior:RM ? 'auto' : 'smooth', block:'start' }); }, 300);
