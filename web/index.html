@@ -1629,7 +1629,7 @@
     s += (svcVal === 'Asesoría 1 a 1') ? 'Me interesa una asesoría 1 a 1.'
        : (svcVal === 'otro tema' ? 'Quiero conversar contigo sobre un tema.'
        : 'Me interesa tu servicio de ' + lower(svcVal) + '.');
-    if(d) s += ' ' + d;
+    if(d) s += ' ' + d + (/[.!?…]$/.test(d) ? '' : '.');
     bOut.value = s + ' ¿Podemos conversar?';
   }
   function setSvc(v){
